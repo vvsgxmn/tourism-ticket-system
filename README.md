@@ -1,24 +1,28 @@
-# 基于SpringBoot+Vue3的旅游购票系统
+# 基于SpringBoot+Vue的旅游购票系统
 
-![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![ElementPlus](https://img.shields.io/badge/-ElementPlus-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) 
+![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![MyBatis](https://img.shields.io/badge/-MyBatis-000000?style=flat-square&logo=mybatis&logoColor=white) 
 
 ## 项目介绍
 
-本系统是一个功能完善的旅游购票管理平台，面向毕设、课设和学习场景开发；系统分为用户端和管理后台两个部分，用户端提供景点浏览、门票预订、旅游攻略、周边住宿等核心功能，管理后台则提供景点管理、订单管理、用户管理等运营管理功能。
+本系统是一款面向文旅景区服务与线上票务运营场景的旅游购票管理平台，针对传统景区资讯分散、线下排队购票效率低、攻略与周边住宿信息割裂等痛点，将景区分类展示、多票型在线预订、支付宝支付结算、旅游攻略分享以及周边住宿推荐整合于统一前后端分离工程中，构建“信息检索—门票预订—攻略互动—运营监管”的完整业务闭环。
 
-## 功能模块
+系统采用 Spring Boot + Vue3 前后端分离架构，结合 Spring Security 与 JWT 实现用户端与管理后台的角色隔离与接口鉴权；内置门票库存校验、订单支付状态流转、智能关键词检索、富文本图文攻略编辑及评论点赞收藏等核心机制，后台提供运营数据看板与系统监控能力，适合作为毕业设计、课程设计与文旅电商信息化实践参考。
 
-- **景点管理**：景点信息展示、分类筛选、智能搜索、景点详情查看与收藏
-- **门票预订**：多种票型选择、在线预订、订单管理、支付功能
-- **旅游攻略**：用户发布攻略、攻略列表展示、攻略详情浏览
-- **周边住宿**：住宿推荐、多条件筛选（类型/价格/评分）、住宿详情与评价
-- **用户中心**：个人信息管理、我的订单、我的收藏、我的攻略
-- **后台管理**：用户管理、景点管理、分类管理、评论管理、门票管理、订单管理、住宿管理、攻略管理
+## 主要功能模块
+
+- **用户认证与个人中心**：支持游客注册、账号登录及基于 Spring Security 与 JWT 的无状态权限校验，个人中心集中管理资料、我的订单、我的收藏与我的攻略
+- **首页门户与智能检索**：提供轮播图展示、景点分类导航、热门景点推荐及全局智能搜索功能，支持按关键词快速检索景区、门票与攻略内容
+- **景区分类与景点浏览**：支持景区多级分类维护与按分类筛选浏览，用户可查看景区图文详情、票价信息并进行景点收藏或取消收藏操作
+- **门票预订与在线支付**：支持同一景区多票型配置与库存管理，提供门票在线下单、支付宝沙箱支付回调及订单状态流转与退改核销全流程
+- **旅游攻略富文本创作**：集成 WangEditor 富文本编辑器支持用户在线编写与发布图文攻略，提供攻略列表浏览、详情阅读、个人攻略管理及内容维护
+- **周边住宿与评分评价**：提供景区周边住宿房源展示及按类型、价格、评分的多条件筛选查询，支持住宿详情浏览及住客真实评价提交与管理
+- **互动评论与收藏体系**：支持针对景点、攻略及住宿开展评论互动与评论点赞，同时提供统一的攻略与景区收藏夹管理及后台评论审核治理
+- **后台运营看板与监控**：管理员后台集成数据统计仪表盘与系统监控能力，实时呈现订单交易、用户活跃、景区热度等核心指标并支持文件资源管理
 
 ## 技术架构
 
-- **后端**：Spring Boot 2.7.18 + MyBatis-Plus 3.5.3.1 + Spring Security + JWT认证
-- **前端**：Vue 3 + Element Plus 2.9.4 + Vue CLI 5 + Pinia + Vue Router 4
+- **后端**：Spring Boot 2.7.18 + MyBatis-Plus + Spring Security + JWT + Lombok + Hutool
+- **前端**：Vue 3 + Vue Router + Pinia + Element Plus + Axios + WangEditor
 - **数据库**：MySQL 8.0
 
 <!-- screenshots-start -->
@@ -40,13 +44,15 @@
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/tourism-ticket-system/08-%E8%AE%A2%E5%8D%95%E7%AE%A1%E7%90%86.png" alt="08-订单管理" width="600" />
 
-<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/tourism-ticket-system/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
-
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/tourism-ticket-system/%E8%AE%BA%E6%96%87%E5%9B%BE1.png" alt="论文图1" width="600" />
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/tourism-ticket-system/%E8%AE%BA%E6%96%87%E5%9B%BE2.png" alt="论文图2" width="600" />
 
+<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/tourism-ticket-system/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
+
 <!-- screenshots-end -->
+
+---
 
 ## 接毕业设计和论文
 
